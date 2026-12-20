@@ -1,21 +1,14 @@
 'use server';
 
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { toggleMilestone } from '@bot/services/projects';
 import { reopenTask, completeTask, listTasksDueBetween } from '@bot/services/tasks';
 
-import { requireUser, SESSION_COOKIE } from 'src/lib/session';
+import { requireUser } from 'src/lib/session';
 import { toCalendarEvent, calendarRangeToUtc } from 'src/lib/task-view';
 
 // ----------------------------------------------------------------------
 // Semua aksi lewat service bot: pengingat & tugas berulang tetap konsisten.
-
-export async function logout() {
-  (await cookies()).delete(SESSION_COOKIE);
-  redirect('/login');
-}
 
 export async function completeTaskAction(id: number) {
   const user = await requireUser();

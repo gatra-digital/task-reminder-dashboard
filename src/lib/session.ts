@@ -6,8 +6,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 // ----------------------------------------------------------------------
 // Sesi = cookie bertanda tangan HMAC "userId.expiry.signature".
-// ponytail: tanpa tabel sesi; logout cukup hapus cookie. Butuh "logout dari semua
-// perangkat"? Tambah kolom session_version di users dan ikutkan ke tanda tangan.
+// ponytail: tanpa tabel sesi dan tanpa tombol keluar (login hanya lewat link dari bot).
+// Memutus sesi: users.is_active=false. Butuh per perangkat? Tambah session_version di users.
 
 export const SESSION_COOKIE = 'tr_session';
 const MAX_AGE = 30 * 24 * 3600; // 30 hari

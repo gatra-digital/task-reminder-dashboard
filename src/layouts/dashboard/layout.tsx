@@ -21,7 +21,6 @@ import { VerticalDivider } from './content';
 import { NavVertical } from './nav-vertical';
 import { NavHorizontal } from './nav-horizontal';
 import { MenuButton } from '../components/menu-button';
-import { LogoutButton } from '../components/logout-button';
 import { SettingsButton } from '../components/settings-button';
 import { navData as dashboardNavData } from '../nav-config-dashboard';
 import { dashboardLayoutVars, dashboardNavColorVars } from './css-vars';
@@ -123,8 +122,6 @@ export function DashboardLayout({
           <Typography variant="subtitle2" noWrap sx={{ display: { xs: 'none', sm: 'block' } }}>
             {userName}
           </Typography>
-
-          <LogoutButton />
         </Box>
       ),
     };

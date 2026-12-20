@@ -1,39 +1,78 @@
 import type { Metadata } from 'next';
 
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
 import Alert from '@mui/material/Alert';
 import Typography from '@mui/material/Typography';
 
 import { CONFIG } from 'src/global-config';
 
+import { BotIcon } from 'src/components/logo';
+
 // ----------------------------------------------------------------------
 
-export const metadata: Metadata = { title: `Masuk - ${CONFIG.appName}` };
+export const metadata: Metadata = { title: CONFIG.appName };
 
 type Props = { searchParams: Promise<{ error?: string }> };
+
+const reducedMotion = '@media (prefers-reduced-motion: reduce)';
 
 export default async function Page({ searchParams }: Props) {
   const { error } = await searchParams;
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'grid', placeItems: 'center', p: 2 }}>
-      <Card sx={{ p: 4, maxWidth: 420, width: '100%' }}>
-        <Typography variant="h4" sx={{ mb: 1 }}>
-          {CONFIG.appName}
-        </Typography>
+    <Box
+      sx={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 3,
+        p: 2,
+        '@keyframes bot-float': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-16px)' },
+        },
+        '@keyframes bot-shadow': {
+          '0%, 100%': { transform: 'scaleX(1)', opacity: 0.25 },
+          '50%': { transform: 'scaleX(0.7)', opacity: 0.12 },
+        },
+      }}
+    >
+      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <Box
+          sx={{
+            width: 120,
+            height: 120,
+            animation: 'bot-float 3s ease-in-out infinite',
+            [reducedMotion]: { animation: 'none' },
+          }}
+        >
+          <BotIcon />
+        </Box>
+        {/* bayangan di "lantai" yang mengecil saat bot naik */}
+        <Box
+          sx={{
+            width: 80,
+            height: 10,
+            mt: 2,
+            borderRadius: '50%',
+            bgcolor: 'grey.500',
+            animation: 'bot-shadow 3s ease-in-out infinite',
+            [reducedMotion]: { animation: 'none' },
+          }}
+        />
+      </Box>
 
-        {error && (
-          <Alert severity="error" sx={{ my: 2 }}>
-            Link login tidak sah, sudah dipakai, atau sudah kedaluwarsa.
-          </Alert>
-        )}
+      <Typography variant="h3" component="h1">
+        {CONFIG.appName}
+      </Typography>
 
-        <Typography sx={{ color: 'text.secondary' }}>
-          Untuk masuk, kirim perintah <b>/dashboard</b> ke bot Telegram, lalu ketuk link yang
-          dikirim bot. Link berlaku 10 menit dan hanya bisa dipakai sekali.
-        </Typography>
-      </Card>
+      {error && (
+        <Alert severity="error" sx={{ maxWidth: 420 }}>
+          Link login tidak sah, sudah dipakai, atau sudah kedaluwarsa.
+        </Alert>
+      )}
     </Box>
   );
 }

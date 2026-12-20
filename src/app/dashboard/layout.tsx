@@ -1,7 +1,5 @@
-import { CONFIG } from 'src/global-config';
+import { requireUser } from 'src/lib/session';
 import { DashboardLayout } from 'src/layouts/dashboard';
-
-import { AuthGuard } from 'src/auth/guard';
 
 // ----------------------------------------------------------------------
 
@@ -9,14 +7,12 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function Layout({ children }: Props) {
-  if (CONFIG.auth.skip) {
-    return <DashboardLayout>{children}</DashboardLayout>;
-  }
+export default async function Layout({ children }: Props) {
+  const user = await requireUser();
 
   return (
-    <AuthGuard>
-      <DashboardLayout>{children}</DashboardLayout>
-    </AuthGuard>
+    <DashboardLayout userName={user.name || user.username || 'Pengguna'}>
+      {children}
+    </DashboardLayout>
   );
 }

@@ -1,54 +1,27 @@
-## Prerequisites
+# Dashboard Catatan Tugas
 
-- Node.js >=20 (Recommended)
+Dashboard web untuk bot `../task-reminder-bot` (template Minimals v7.3, Next.js 15 + MUI).
 
-## Installation
+## Cara kerja
 
-**Using Yarn (Recommended)**
+- **Tidak punya logika data sendiri.** Skema & service di-import langsung dari bot lewat alias
+  `@bot/*` → `../task-reminder-bot/src/*` (lihat `tsconfig.json` dan `next.config.ts`).
+  Jadi menandai selesai, tugas berulang, dan pengingat selalu konsisten dengan bot.
+  Kedua folder harus bersebelahan, dan `npm install` juga harus dijalankan di folder bot.
+- **Login**: perintah `/dashboard` di bot → `/auth/telegram?token=...` → cookie sesi bertanda tangan
+  HMAC (`src/lib/session.ts`). Setiap halaman dan server action memanggil `requireUser()`.
+- Halaman: Beranda, Tugas, Kalender, Proyek (`src/app/dashboard/*`); komponen di `src/sections/app/`;
+  aksi server di `src/app/dashboard/actions.ts`.
 
-```sh
-yarn install
-yarn dev
-```
-
-**Using Npm**
-
-```sh
-npm i
-npm run dev
-```
-
-## Build
+## Menjalankan
 
 ```sh
-yarn build
-# or
-npm run build
+cp .env.example .env    # isi DATABASE_URL (sama dengan bot) dan SESSION_SECRET
+npm install
+npm run dev             # http://localhost:8082
 ```
 
-## Mock server
+Di `.env` bot, isi `DASHBOARD_URL` dengan alamat dashboard (lokal: `http://localhost:8082`).
 
-By default we provide demo data from : `https://api-dev-minimal-[version].vercel.app`
-
-To set up your local server:
-
-- **Guide:** [https://docs.minimals.cc/mock-server](https://docs.minimals.cc/mock-server).
-
-- **Resource:** [Download](https://www.dropbox.com/scl/fo/bopqsyaatc8fbquswxwww/AKgu6V6ZGmxtu22MuzsL5L4?rlkey=8s55vnilwz2d8nsrcmdo2a6ci&dl=0).
-
-## Full version
-
-- Create React App ([migrate to CRA](https://docs.minimals.cc/migrate-to-cra/)).
-- Next.js
-- Vite.js
-
-## Starter version
-
-- To remove unnecessary components. This is a simplified version ([https://starter.minimals.cc/](https://starter.minimals.cc/))
-- Good to start a new project. You can copy components from the full version.
-- Make sure to install the dependencies exactly as compared to the full version.
-
----
-
-**NOTE:**
-_When copying folders remember to also copy hidden files like .env. This is important because .env files often contain environment variables that are crucial for the application to run correctly._
+Produksi: `npm run build && npm start` (port 8082) di belakang reverse proxy **HTTPS**.
+Cookie sesi bertanda `secure`, jadi tidak tersimpan kalau dashboard diakses lewat http biasa.

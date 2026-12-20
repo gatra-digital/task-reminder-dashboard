@@ -2,6 +2,7 @@
   "compilerOptions": {
     /* Bundler */
     "baseUrl": ".",
+    "paths": { "@bot/*": ["../task-reminder-bot/src/*"] },
     "module": "esnext",
     "jsx": "preserve",
     "allowJs": true,
